@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Anchal Gopalani — Portfolio</title>
+
+  <!-- Tailwind Play CDN (quick; production projects should compile Tailwind) -->
+  <script>
+    // enable dark mode class strategy for Tailwind CDN
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = { darkMode: 'class' };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/lucide.min.js"></script>
+
+  <style>
+    /* Custom animations & small helpers */
+    @keyframes gradient {
+      0%,100% { transform: translate(0,0); }
+      25% { transform: translate(20%,20%); }
+      50% { transform: translate(0,40%); }
+      75% { transform: translate(-20%,20%); }
+    }
+    .animate-gradient {
+      animation: gradient 15s ease infinite;
+    }
+
+    .animate-in {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+
+    .opacity-0 {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .skill-bar {
+      animation: fillBar 1.5s ease-out forwards;
+    }
+    @keyframes fillBar {
+      from { width: 0; }
+    }
+
+    /* Subtle backdrop blur for supported browsers */
+    .backdrop-blur-sm { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  </style>
+</head>
+<body class="antialiased bg-white text-gray-900 transition-colors duration-300">
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 w-full z-40 transition-all duration-300 bg-white/95 border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="text-xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">
+          AG
+        </div>
+
+        <!-- Desktop Menu -->
+        <div id="desktopMenu" class="hidden md:flex space-x-8">
+          <button data-target="home" class="nav-link transition-colors text-gray-600 hover:text-gray-900">Home</button>
+          <button data-target="about" class="nav-link transition-colors text-gray-600 hover:text-gray-900">About</button>
+          <button data-target="education" class="nav-link transition-colors text-gray-600 hover:text-gray-900">Education</button>
+          <button data-target="skills" class="nav-link transition-colors text-gray-600 hover:text-gray-900">Skills</button>
+          <button data-target="contact" class="nav-link transition-colors text-gray-600 hover:text-gray-900">Contact</button>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <button id="themeToggle" class="p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Toggle theme">
+            <i data-lucide="sun"></i>
+          </button>
+
+          <!-- Mobile menu button -->
+          <button id="menuToggle" class="md:hidden p-2" aria-label="Toggle menu">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-gray-200 bg-white/95">
+      <div class="px-4 py-4 space-y-3">
+        <button data-target="home" class="block w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100">Home</button>
+        <button data-target="about" class="block w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100">About</button>
+        <button data-target="education" class="block w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100">Education</button>
+        <button data-target="skills" class="block w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100">Skills</button>
+        <button data-target="contact" class="block w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100">Contact</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-16">
+
+    <!-- Hero -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+      <div class="absolute inset-0 opacity-30">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 animate-gradient"></div>
+      </div>
+
+      <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+        <div class="mb-8">
+          <div class="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-4xl font-bold text-white">
+            AG
+          </div>
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
+          Anchal Gopalani
+        </h1>
+
+        <div class="h-8 mb-8">
+          <p id="typewriter" class="text-xl md:text-2xl text-gray-100"></p>
+        </div>
+
+        <button id="ctaContact" class="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300">
+          Get In Touch
+        </button>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-20 bg-gray-50">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="opacity-0 transition-all duration-1000 rounded-2xl p-8 border border-gray-200 backdrop-blur-sm" data-observe>
+          <h2 class="text-4xl font-bold mb-6 text-center">About Me</h2>
+          <div class="rounded-2xl p-6">
+            <p class="text-lg leading-relaxed text-gray-600">
+              I'm a Computer Science student at Jaypee University of Engineering and Technology, Guna.
+              As a beginner in coding, I'm currently learning C and C++ programming languages and building
+              a strong foundation in computer science fundamentals. I'm passionate about problem-solving
+              and eager to explore the vast world of software development.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl font-bold mb-12 text-center">Education</h2>
+
+        <div class="space-y-8">
+          <div class="opacity-0 transition-all duration-1000 rounded-2xl p-6 border border-gray-200 backdrop-blur-sm" data-observe>
+            <div class="flex items-start space-x-4">
+              <div class="p-3 bg-blue-100 rounded-lg">
+                <i data-lucide="book-open" class="text-blue-500"></i>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-2xl font-semibold mb-2">BTech in Computer Science</h3>
+                <p class="text-blue-500 mb-2">Jaypee University of Engineering and Technology, Guna</p>
+                <p class="text-gray-500">JEE Percentile: 86.4</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="opacity-0 transition-all duration-1000 rounded-2xl p-6 border border-gray-200 backdrop-blur-sm" data-observe>
+            <div class="flex items-start space-x-4">
+              <div class="p-3 bg-purple-100 rounded-lg">
+                <i data-lucide="award"></i>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-2xl font-semibold mb-2">Class 12th</h3>
+                <p class="text-purple-500 mb-2">Springdales Children's School, Kota</p>
+                <p class="text-gray-500">Percentage: 89.2%</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="opacity-0 transition-all duration-1000 rounded-2xl p-6 border border-gray-200 backdrop-blur-sm" data-observe>
+            <div class="flex items-start space-x-4">
+              <div class="p-3 bg-green-100 rounded-lg">
+                <i data-lucide="award"></i>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-2xl font-semibold mb-2">Class 10th</h3>
+                <p class="text-green-500 mb-2">Springdales Children's School, Kota</p>
+                <p class="text-gray-500">Percentage: 94.5%</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="py-20 bg-gray-50">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl font-bold mb-12 text-center">Skills</h2>
+
+        <div class="space-y-6" data-observe>
+          <!-- skill items -->
+          <div class="rounded-xl p-6 border border-gray-200 backdrop-blur-sm">
+            <div class="flex justify-between mb-2">
+              <span class="font-semibold">C Language</span>
+              <span class="text-gray-500">60%</span>
+            </div>
+            <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-500 to-purple-600 rounded-full skill-bar" style="width:60%"></div>
+            </div>
+          </div>
+
+          <div class="rounded-xl p-6 border border-gray-200 backdrop-blur-sm">
+            <div class="flex justify-between mb-2">
+              <span class="font-semibold">C++ Basics</span>
+              <span class="text-gray-500">40%</span>
+            </div>
+            <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-500 to-purple-600 rounded-full skill-bar" style="width:40%"></div>
+            </div>
+          </div>
+
+          <div class="rounded-xl p-6 border border-gray-200 backdrop-blur-sm">
+            <div class="flex justify-between mb-2">
+              <span class="font-semibold">Problem Solving</span>
+              <span class="text-gray-500">50%</span>
+            </div>
+            <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-500 to-purple-600 rounded-full skill-bar" style="width:50%"></div>
+            </div>
+          </div>
+
+          <div class="rounded-xl p-6 border border-gray-200 backdrop-blur-sm">
+            <div class="flex justify-between mb-2">
+              <span class="font-semibold">Data Structures</span>
+              <span class="text-gray-500">30%</span>
+            </div>
+            <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-500 to-purple-600 rounded-full skill-bar" style="width:30%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl font-bold mb-12 text-center">Get In Touch</h2>
+
+        <div class="grid md:grid-cols-3 gap-6 mb-12">
+          <a href="https://www.linkedin.com/in/anchal-gopalani" target="_blank" rel="noreferrer" class="p-6 rounded-xl text-center transition-all hover:scale-105 border border-gray-200 bg-white/50">
+            <i data-lucide="linkedin" class="mx-auto mb-3"></i>
+            <p class="font-semibold">LinkedIn</p>
+          </a>
+
+          <a href="https://www.instagram.com/anchal_gopalani" target="_blank" rel="noreferrer" class="p-6 rounded-xl text-center transition-all hover:scale-105 border border-gray-200 bg-white/50">
+            <i data-lucide="instagram" class="mx-auto mb-3"></i>
+            <p class="font-semibold">Instagram</p>
+          </a>
+
+          <div class="p-6 rounded-xl text-center border border-gray-200 bg-white/50">
+            <i data-lucide="mail" class="mx-auto mb-3"></i>
+            <p class="font-semibold">Email</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl p-8 border border-gray-200 backdrop-blur-sm bg-white/50">
+          <form id="contactForm" class="space-y-6">
+            <div>
+              <label for="name" class="block mb-2 font-semibold">Name</label>
+              <input id="name" type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500" />
+            </div>
+
+            <div>
+              <label for="email" class="block mb-2 font-semibold">Email</label>
+              <input id="email" type="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500" />
+            </div>
+
+            <div>
+              <label for="message" class="block mb-2 font-semibold">Message</label>
+              <textarea id="message" rows="5" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300 flex items-center justify-center space-x-2">
+              <i data-lucide="send"></i>
+              <span>Send Message</span>
+            </button>
+
+            <p id="formStatus" class="text-center text-sm text-red-500"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-8 border-t border-gray-200 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 text-center text-gray-500">
+      <p>&copy; 2024 Anchal Gopalani. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide icons
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    // Elements
+    const html = document.documentElement;
+    const body = document.body;
+    const themeToggle = document.getElementById('themeToggle');
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const typewriterEl = document.getElementById('typewriter');
+    const ctaContact = document.getElementById('ctaContact');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const mobileLinks = document.querySelectorAll('#mobileMenu [data-target]');
+    const sections = ['home','about','education','skills','contact'];
+    const observerElems = document.querySelectorAll('[data-observe]');
+    const form = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+
+    // Theme: load from localStorage
+    const savedTheme = localStorage.getItem('theme');
+    let darkMode = savedTheme ? (savedTheme === 'dark') : true;
+    function applyTheme() {
+      if (darkMode) {
+        html.classList.add('dark');
+        body.classList.add('bg-gray-900','text-white');
+        body.classList.remove('bg-white','text-gray-900');
+        // update nav colors
+        document.getElementById('navbar').classList.remove('bg-white/95','border-gray-200');
+        document.getElementById('navbar').classList.add('bg-gray-900/95','border-gray-800');
+        // update mobile menu bg
+        mobileMenu.classList.remove('bg-white/95');
+      } else {
+        html.classList.remove('dark');
+        body.classList.remove('bg-gray-900','text-white');
+        body.classList.add('bg-white','text-gray-900');
+        document.getElementById('navbar').classList.add('bg-white/95','border-gray-200');
+        document.getElementById('navbar').classList.remove('bg-gray-900/95','border-gray-800');
+      }
+      // set icon (sun for dark, moon for light) - update lucide icons
+      const iconName = darkMode ? 'sun' : 'moon';
+      themeToggle.innerHTML = '<i data-lucide="'+iconName+'"></i>';
+      if (window.lucide) window.lucide.createIcons();
+      localStorage.setItem('theme', darkMode ? 'dark' : 'light');
+    }
+    applyTheme();
+
+    themeToggle.addEventListener('click', () => {
+      darkMode = !darkMode;
+      applyTheme();
+    });
+
+    // Mobile menu toggle
+    menuToggle.addEventListener('click', () => {
+      const open = !mobileMenu.classList.contains('hidden');
+      if (open) {
+        mobileMenu.classList.add('hidden');
+        menuToggle.innerHTML = '<i data-lucide="menu"></i>';
+      } else {
+        mobileMenu.classList.remove('hidden');
+        menuToggle.innerHTML = '<i data-lucide="x"></i>';
+      }
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    // Smooth scroll for nav elements
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // close mobile menu when navigation done
+      mobileMenu.classList.add('hidden');
+      menuToggle.innerHTML = '<i data-lucide="menu"></i>';
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    document.querySelectorAll('[data-target]').forEach(btn => {
+      btn.addEventListener('click', () => scrollToSection(btn.dataset.target));
+    });
+
+    navLinks.forEach(btn => btn.addEventListener('click', () => scrollToSection(btn.dataset.target)));
+
+    // CTA to contact
+    ctaContact.addEventListener('click', () => scrollToSection('contact'));
+
+    // Typewriter effect
+    (function typewriter() {
+      const fullText = "Beginner in Coding | Learning C & C++";
+      let idx = 0;
+      function step() {
+        if (idx <= fullText.length) {
+          typewriterEl.textContent = fullText.slice(0, idx) + (idx % 2 === 0 ? '|' : ''); // blinking cursor effect
+          idx++;
+          setTimeout(step, 80);
+        } else {
+          // keep cursor
+          typewriterEl.textContent = fullText;
+        }
+      }
+      step();
+    })();
+
+    // Intersection Observer for fade-in animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-in');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    observerElems.forEach(el => {
+      observer.observe(el);
+    });
+
+    // Scroll tracking to set active nav item
+    function updateActiveSection() {
+      let current = null;
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= 120 && rect.bottom >= 120) {
+          current = id;
+          break;
+        }
+      }
+      // update styles on desktop nav
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        if (btn.dataset.target === current) {
+          btn.classList.add('text-blue-500');
+          btn.classList.remove('text-gray-600');
+        } else {
+          btn.classList.remove('text-blue-500');
+          btn.classList.add('text-gray-600');
+        }
+      });
+    }
+    window.addEventListener('scroll', updateActiveSection);
+    window.addEventListener('resize', updateActiveSection);
+    updateActiveSection();
+
+    // Trigger skill-bar animations when skills section is visible
+    const skillsSection = document.getElementById('skills');
+    if (skillsSection) {
+      const skillObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            // add .skill-bar styles already set inline width - animation from 0 to width runs because of keyframes
+            entry.target.querySelectorAll('.skill-bar').forEach(bar => {
+              // force reflow then add a tiny transform to start animation in some browsers
+              bar.style.willChange = 'width';
+            });
+            skillObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.2 });
+      skillObserver.observe(skillsSection);
+    }
+
+    // Form handling (mock)
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      formStatus.textContent = '';
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        formStatus.textContent = 'Please fill in all fields';
+        formStatus.classList.remove('text-green-500');
+        formStatus.classList.add('text-red-500');
+        return;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        formStatus.textContent = 'Please enter a valid email';
+        formStatus.classList.remove('text-green-500');
+        formStatus.classList.add('text-red-500');
+        return;
+      }
+
+      // Mock "sending" feedback
+      formStatus.textContent = 'Message sent successfully! (Demo mode)';
+      formStatus.classList.remove('text-red-500');
+      formStatus.classList.add('text-green-500');
+
+      // Clear fields after a pause
+      setTimeout(() => {
+        form.reset();
+        formStatus.textContent = '';
+      }, 2500);
+    });
+
+    // Accessibility: close mobile menu if clicking outside
+    document.addEventListener('click', (e) => {
+      if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target) && !mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+        menuToggle.innerHTML = '<i data-lucide="menu"></i>';
+        if (window.lucide) window.lucide.createIcons();
+      }
+    });
+
+    // Ensure lucide icons are re-created after dynamic changes
+    const mo = new MutationObserver(() => {
+      if (window.lucide) window.lucide.createIcons();
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+  </script>
+</body>
+</html>
